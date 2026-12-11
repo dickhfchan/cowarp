@@ -18,3 +18,40 @@ Plan:
 - **TV**: D-pad UI with one switch, launcher banner, start at boot;
   APK for `armeabi-v7a` and `arm64-v8a`.
 - **Account**: registered in the app, so each device gets its own key.
+
+## Layout
+
+- `tunnel/`: Go (module `cowarp/tunnel`), built with gomobile into
+  `app/libs/tunnel.aar`. Wraps usque: `Start` / `Stop` / `Reconnect` a
+  session on the VPN's tun device, `Register` a WARP account,
+  `CheckConfig` a `usque.json`.
+- `app/`: the Android app, Kotlin with no libraries besides the tunnel.
+  `WarpVpnService` (the VPN, its routes and the watchdog), `MainActivity`
+  (the TV screen), `AppsActivity` (apps that skip the VPN), `BootReceiver`,
+  `Routes` / `Cidrs` (China direct).
+
+## Build
+
+Needs Go, a JDK 17 and the Android SDK with NDK 30.0.16248370
+(`ANDROID_HOME`). gomobile is pinned in `tunnel/go.mod`.
+
+    ./gradlew :app:assembleDebug       # builds tunnel.aar first (minutes, the first time)
+    ./gradlew :app:testDebugUnitTest   # route arithmetic
+    (cd tunnel && go test ./...)
+
+    adb install -r app/build/outputs/apk/debug/app-debug.apk
+
+## Use
+
+Open cowarp, register a WARP account (or push one: see below), turn the VPN
+on and allow it. It comes back on at boot while the switch is on.
+
+To use a `usque.json` from `usque register` instead of registering on the
+TV: open the app once, then
+
+    adb push usque.json /sdcard/Android/data/dev.cowarp/files/
+
+and open it again: it takes the account and deletes the pushed file.
+
+The log on the right of the screen, or `adb logcat -s cowarp GoLog`, shows
+what the tunnel and the watchdog do.

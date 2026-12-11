@@ -1,8 +1,8 @@
 # cowarp
 
 An Android / Android TV VPN app: Cloudflare WARP over MASQUE (HTTP/3), for
-networks where WireGuard to WARP is blocked, as in China. The plan is in
-README.md. No app code exists yet.
+networks where WireGuard to WARP is blocked, as in China. The plan, layout,
+build and use are in README.md.
 
 ## Where it comes from
 
@@ -46,16 +46,59 @@ in cos; on the phone, `systemctl status cos-warp cos-warp-watchdog` and
   `arm64-v8a`.
 - China direct: `excludeRoute` needs Android 13; older devices get the
   complement of China's ranges as included routes (or per-app exclusion).
-- Each device registers its own WARP account in the app.
+- Each device registers its own WARP account in the app; a `usque.json`
+  pushed with adb to `/sdcard/Android/data/dev.cowarp/files/` is imported
+  instead (registering may not reach Cloudflare from China).
+- TV: Xiaomi TV Box S 3rd Gen (Google TV). Confirm its Android version and
+  ABI with `adb shell getprop ro.build.version.release` and
+  `ro.product.cpu.abilist` once connected.
+- First version: tunnel, watchdog, China route list, per-app exclusion.
+  China DNS comes after.
+- No AndroidX or other libraries: framework widgets, Kotlin, the Go AAR.
+- The tunnel's UDP socket is `VpnService.protect`ed (the Go side calls back
+  into Kotlin), instead of cos's direct route to `162.159.198.0/24`; the
+  app's own traffic goes through the VPN, so the watchdog's check does too.
+- The LAN (RFC 1918, link-local, multicast) always skips the VPN: casting.
+- Route budget: a VPN's routes go to the system in one binder call (1 MB).
+  Android 13+ tries all of China's ranges, then falls back to a compact
+  list (IPv4 /20 and bigger: 1,672 ranges, 99% of the addresses; all
+  2,019 IPv6). Before 13: the complement of the compact IPv4 list (3,329
+  routes); IPv6 then skips only the LAN.
+- The client certificate is made anew for each connection (it lasts 24 h).
+
+## Code
+
+See README.md (layout, build, use). `tunnel/` is the Go side (usque's
+`api` package plus code adapted from its `internal`: see THIRD_PARTY.md);
+`app/` the Android app. `./gradlew :app:assembleDebug` runs gomobile first
+(task `goBind`); Go tests with `go test ./...` in `tunnel/`, route tests
+with `./gradlew :app:testDebugUnitTest`.
 
 ## Still open
 
-- Which TV(s) and Android version(s) (`adb shell getprop ro.build.version.release`).
-- What goes in the first version: tunnel + per-app exclusion only, or China
-  route list and China DNS from the start.
-- Whether the Android SDK / Android Studio and Go are installed on this Mac.
+- App id: `dev.cowarp` for now (hard to change once installed), and a
+  release signing key; only debug builds so far.
+- Not yet run on a device: needs the box over adb (Wireless debugging).
+
+## Toolchain (this Mac)
+
+Everything is on the Lexar SSD under `/Volumes/Lexar/dev`, not the internal
+disk and not Homebrew; `~/.zshrc` sets the paths. No Android Studio.
+
+- JDK 17 (Temurin): `jdk-17/Contents/Home` (`JAVA_HOME`).
+- Go 1.27: `go/`; `GOPATH` `gopath/` (`~/go` links there), `GOCACHE`
+  `cache/go-build`. gomobile and gobind in `~/go/bin`.
+- Android SDK: `android-sdk/` (`ANDROID_HOME`): platform `android-37.0`,
+  build-tools 36.0.0 (the Android Gradle plugin's own, which it installed)
+  and 37.0.0, NDK 30.0.16248370 (`ANDROID_NDK_HOME`), platform-tools.
+- Gradle 9.9.4: `gradle-9.9.4/` (only to create the wrapper); `~/.gradle`
+  links to `gradle/`. Use `./gradlew`.
+- Maven Central sometimes drops connections from here; Gradle's
+  `-Dorg.gradle.internal.repository.max.retries=10` gets through.
+- `adb` on the PATH is Homebrew's (same version as the SDK's).
 
 ## Rules
 
 - Never commit WARP account configs (`usque.json`): they hold a private key.
-- The repo has no remote; don't push or add one unless asked.
+- The remote is `origin` (github.com/dickhfchan/cowarp, public): push only
+  when asked, and never anything private.

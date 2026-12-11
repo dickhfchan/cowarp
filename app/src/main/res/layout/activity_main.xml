@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings on the left, moved through with the D-pad; the log on the right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:paddingStart="64dp"
+    android:paddingTop="40dp"
+    android:paddingEnd="64dp"
+    android:paddingBottom="32dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/subtitle"
+            android:textColor="@color/text_dim"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:textSize="22sp" />
+
+        <LinearLayout
+            android:id="@+id/row_vpn"
+            style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="@string/vpn" />
+            <TextView android:id="@+id/value_vpn" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_china"
+            style="@style/Row">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/RowLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_weight="0"
+                    android:text="@string/china_direct" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/china_direct_detail"
+                    android:textColor="@color/text_dim"
+                    android:textSize="14sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/value_china" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_apps"
+            style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="@string/apps" />
+            <TextView android:id="@+id/value_apps" style="@style/RowValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/row_account"
+            style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="@string/account" />
+            <TextView android:id="@+id/value_account" style="@style/RowValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/log"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="40dp"
+        android:layout_weight="1"
+        android:fontFamily="monospace"
+        android:gravity="bottom"
+        android:textColor="@color/text_dim"
+        android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">cowarp</string>
+    <string name="subtitle">Cloudflare WARP over MASQUE</string>
+
+    <string name="vpn">VPN</string>
+    <string name="china_direct">China direct</string>
+    <string name="china_direct_detail">China\'s sites skip the VPN</string>
+    <string name="apps">Apps that skip the VPN</string>
+    <string name="account">WARP account</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="none">None</string>
+
+    <string name="state_off">Off</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_connected">Connected</string>
+    <string name="state_no_account">No WARP account yet: register one below</string>
+
+    <string name="account_none">Register</string>
+    <string name="account_registering">Registering…</string>
+    <string name="account_registered">Registered</string>
+    <string name="register_title">Register a WARP account?</string>
+    <string name="register_message">This TV gets its own free Cloudflare WARP account, and you accept Cloudflare\'s terms of service (cloudflare.com/application/terms).\n\nOr skip registering: push a usque.json with\nadb push usque.json /sdcard/Android/data/dev.cowarp/files/\nand open this app again.</string>
+    <string name="register">Register</string>
+    <string name="replace_title">Replace this TV\'s WARP account?</string>
+    <string name="replace_message">The current account is forgotten and a new one registered.</string>
+    <string name="replace">Replace</string>
+    <string name="cancel">Cancel</string>
+    <string name="register_failed">Registering failed: %1$s</string>
+    <string name="imported">Imported the WARP account from usque.json</string>
+    <string name="import_failed">usque.json can\'t be used: %1$s</string>
+    <string name="consent_refused">The VPN needs your permission to start</string>
+
+    <string name="channel">VPN</string>
+    <string name="notification_title">WARP: %1$s</string>
+</resources>
