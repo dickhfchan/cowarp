@@ -1,0 +1,23 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Go / gomobile output
+*.aar
+*-sources.jar
+
+# WARP account configs hold a private key
+usque.json
+*.usque.json
+
+.DS_Store
